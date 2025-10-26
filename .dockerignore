@@ -1,0 +1,13 @@
+target/
+!target/*.jar
+.mvn/
+*.iml
+.idea/
+.vscode/
+.git/
+.gitignore
+*.md
+Dockerfile
+docker-compose.yml
+.dockerignore
+*.log
