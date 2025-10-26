@@ -181,21 +181,40 @@ docker stats mysql-api-app mysql-database
 
 ## 🛠️ 故障排查
 
-### 1. API 无法连接到 MySQL
+### 1. 构建时找不到 JAR 包
+
+确保已将 JAR 包复制到项目根目录：
+```bash
+# Linux/Mac
+ls *.jar
+
+# Windows
+dir *.jar
+```
+
+如果没有 JAR 包，请执行：
+```bash
+mvn clean package -DskipTests
+cp target/*.jar .  # Linux/Mac
+# 或
+copy target\*.jar .  # Windows
+```
+
+### 2. API 无法连接到 MySQL
 
 检查 MySQL 是否就绪：
 ```bash
 docker-compose logs mysql
 ```
 
-### 2. 应用启动失败
+### 3. 应用启动失败
 
 查看应用日志：
 ```bash
 docker-compose logs mysql-api
 ```
 
-### 3. 端口冲突
+### 4. 端口冲突
 
 修改 `docker-compose.yml` 中的端口映射：
 ```yaml
@@ -203,7 +222,7 @@ ports:
   - "8081:8080"  # 改为其他端口
 ```
 
-### 4. 内存不足
+### 5. 内存不足
 
 调整 Dockerfile 中的 JVM 参数：
 ```dockerfile
